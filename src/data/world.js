@@ -105,7 +105,7 @@ export const AREAS = Object.fromEntries([
   Ar('server1', 5, 'The Render Farm', 'dungeon', 'servers', 35, ['holon', 'holov', 'mainframe', 'cable'], ['mirrorhall', 'server2'], { wp: 1 }),
   Ar('server2', 5, 'The Rights Department', 'dungeon', 'servers', 36, ['holom', 'holob', 'enforcer', 'focus4'], ['server1', 'finale']),
   Ar('finale', 5, 'The Last Encore', 'boss', 'finale', 38, ['holom'], ['server2'], { act_boss: 'hush' }),
-  Ar('taverna', 5, 'The Secret Taverna', 'wild', 'taverna', 36, ['goat'], [], { boss: 'kinggoat', secret: 1, dense: 3 }),
+  Ar('taverna', 5, 'The Secret Taverna', 'wild', 'taverna', 36, ['goat'], [], { boss: 'kinggoat', secret: 1, dense: 2 }),
 ].map(a => [a.id, a]));
 export const TOWN = { 1: 'camp', 2: 'port', 3: 'julby', 4: 'green', 5: 'merch' };
 export const DIFF = [{ n: 'Side A', res: 0, lv: l => l, hp: 1, dm: 1, xp: 1.05 }, { n: 'Side B', res: -40, lv: l => 36 + Math.round((l - 1) * .74), hp: 1.35, dm: 1.15, xp: 1.45 }, { n: 'Encore', res: -100, lv: l => 65 + Math.round((l - 1) * .55), hp: 1.9, dm: 1.35, xp: 1.8 }];
