@@ -8,7 +8,7 @@ export const GRID = { inv: [10, 4], stash: [10, 10], stash2: [10, 10], stash3: [
 export const monXp = l => 8 + 3 * l + .9 * l * l;
 export const need = l => Math.round(monXp(l) * (7 + 3.1 * l + (l > 30 ? (l - 30) ** 1.5 * .7 : 0) + (l > 60 ? (l - 60) ** 2 * 1.1 : 0)));
 export function newHero(cls, name, hard) {
-  const C = CLASSES[cls], h = { v: 1, cls, name, hard: !!hard, lvl: 1, xp: 0, base: { ...C.base }, pts: 0, sp: 0, sk: {}, life: 1, mana: 1, stam: 1, gold: 0, sgold: 0, eq: {}, eq2: {}, inv: [], stash: [], stash2: [], stash3: [], mix: [], belt: Array(16).fill(null), left: 'attack', right: C.first, hot: [C.first, null, null, null, null, null, null, null], diff: 0, maxDiff: 0, act: 1, area: 'camp', prog: [{ act: 1, q: {}, wp: { camp: 1 } }, { act: 1, q: {}, wp: { camp: 1 } }, { act: 1, q: {}, wp: { camp: 1 } }], bonus: { life: 0, ra: 0 }, seed: (Math.random() * 2 ** 31) | 0, merc: null, played: 0, kills: 0, deaths: 0, created: Date.now() };
+  const C = CLASSES[cls], h = { v: 1, skv: 2, cls, name, hard: !!hard, lvl: 1, xp: 0, base: { ...C.base }, pts: 0, sp: 0, sk: {}, life: 1, mana: 1, stam: 1, gold: 0, sgold: 0, eq: {}, eq2: {}, inv: [], stash: [], stash2: [], stash3: [], mix: [], belt: Array(16).fill(null), left: 'attack', right: C.first, hot: [C.first, null, null, null, null, null, null, null], diff: 0, maxDiff: 0, act: 1, area: 'camp', prog: [{ act: 1, q: {}, wp: { camp: 1 } }, { act: 1, q: {}, wp: { camp: 1 } }, { act: 1, q: {}, wp: { camp: 1 } }], bonus: { life: 0, ra: 0 }, seed: (Math.random() * 2 ** 31) | 0, merc: null, played: 0, kills: 0, deaths: 0, created: Date.now() };
   h.sk[C.first] = 1; const w = make(C.start[0], 'normal', 1, { soc: 0 }); h.eq.weapon = w; const sh = C.start[1] || (cls === 'ben' ? 'shield0' : null); if (sh) h.eq.shield = make(sh, 'normal', 1, { soc: 0 });
   if (C.alt) h.eq2.weapon = make(C.alt[0], 'normal', 1, { soc: 0 }); for (let i = 0; i < 4; i++) h.belt[i] = make(i < 2 ? 'hp0' : i === 2 ? 'mp0' : 'hp0'); add(h, 'inv', Object.assign(make('ttp'), { c: 5 })); add(h, 'inv', Object.assign(make('tid'), { c: 5 })); return h;
 }
@@ -50,3 +50,6 @@ export const canLearn = (h, k) => h.sp > 0 && h.lvl >= k.r + (h.sk[k.id] || 0) &
 export const manaCost = (k, l) => k.mc ? Math.max(0, +(k.mc[0] + k.mc[1] * (l - 1)).toFixed(1)) : 0;
 export const usable = (h, s, k) => !(k.bow && !s.bow) && !(k.lance && !s.lance);
 export function respec(h) { const C = CLASSES[h.cls]; let n = 0; for (const k in h.sk) n += h.sk[k]; h.sk = { [C.first]: 1 }; h.sp += n - 1; h.pts += Object.keys(C.base).reduce((a, k) => a + h.base[k] - C.base[k], 0); h.base = { ...C.base }; h.right = C.first; h.left = 'attack'; h.hot = [C.first, ...Array(7).fill(null)]; }
+
+/** heroes saved before the skill rebuild get every point back */
+export function migrate(h) { if (h.skv === 2) return false; const C = CLASSES[h.cls]; let n = 0; for (const k in h.sk) n += h.sk[k]; h.sk = { [C.first]: 1 }; h.sp += Math.max(0, n - 1); h.right = C.first; h.left = 'attack'; h.hot = [C.first, ...Array(7).fill(null)]; h.sk2 = null; h.skv = 2; return true; }

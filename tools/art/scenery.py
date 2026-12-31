@@ -196,6 +196,8 @@ P['ropepost']=lambda m:([(m.lathe([(.14,0),(.12,.04),(.025,.06),(.025,.8)],gold(
 P['ropepost_r']=lambda m:([(m.lathe([(.14,0),(.12,.04),(.025,.06),(.025,.8)],gold(),12,(x,0,0)),m.ball((x,0,.84),.05,gold())) for x in(-.45,.45)],m.tube([(-.45+.09*i,0,.76-.24*S(i*PI/10)) for i in range(11)],.035,mat((.6,.03,.1),.7),8))
 P['snowmanp']=lambda m:(m.ball((0,0,.28),(.34,.34,.3),mat((.86,.9,.98),.8,0,0,9,.08)),m.ball((0,0,.72),.24,mat((.86,.9,.98),.8,0,0,9,.08)),m.ball((0,0,1.06),.17,mat((.86,.9,.98),.8,0,0,9,.08)),m.tube([(.15,0,1.06),(.32,0,1.04)],[.03,.003],mat((1,.38,.05),.5),7),[m.ball((.15,y,1.12),.02,mat((.02,.02,.02),.4)) for y in(-.06,.06)],m.lathe([(.18,1.18),(.18,1.2),(.12,1.205),(.12,1.4),(.01,1.41)],mat((.03,.03,.04),.4),14))
 P['strawgoat']=lambda m:(m.tube([(-.5,0,.75),(0,0,.8),(.45,0,.85)],[.2,.24,.2],mat((.75,.55,.22),.95,0,0,40,.5),12),[m.tube([(x,y,.7),(x,y,0)],[.09,.07],mat((.75,.55,.22),.95,0,0,40,.5),8) for x in(-.4,.4) for y in(-.14,.14)],m.tube([(.45,0,.9),(.68,0,1.25),(.95,0,1.12)],[.14,.12,.05],mat((.75,.55,.22),.95,0,0,40,.5),10),[m.tube([(.66,y*.07,1.33),(.5,y*.14,1.6),(.2,y*.2,1.65),(.05,y*.22,1.4)],[.05,.045,.03,.01],mat((.8,.62,.28),.9,0,0,30,.4),8) for y in(-1,1)],[m.torus((x,0,.8),.235,.03,mat((.75,.04,.06),.5),rot=(0,PI/2,0),n=18,seg=6) for x in(-.25,.2)])
+P['maypole']=lambda m:(m.tube([(0,0,0),(0,0,2.25)],[.05,.035],mat((.12,.36,.12),.8,0,0,30,.4),9),m.tube([(0,-.62,1.75),(0,.62,1.75)],.04,mat((.12,.36,.12),.8,0,0,30,.4),8),[m.torus((0,y,1.42),.26,.055,mat((.14,.42,.14),.9,0,0,30,.5),rot=(0,PI/2,0),n=22,seg=7) for y in(-.5,.5)],[m.ball((.05,y+.26*C(a),1.42+.26*S(a)),.05,mat(c,.5)) for y in(-.5,.5) for a,c in zip([i*PI/4 for i in range(8)],[(.95,.9,.3),(.9,.3,.5),(.95,.95,.95),(.3,.5,.95)]*2)],[m.ball((0,0,2.3),.09,mat((.95,.8,.2),.4))],[m.tube([(0,0,2.1),(.16*C(a),.16*S(a),1.5),(.3*C(a),.3*S(a),.75)],[.025,.03,.012],mat(c,.6),5,True,.4) for a,c in((.3,(.1,.3,.8)),(1.9,(.95,.8,.15)),(3.6,(.1,.3,.8)),(5,(.95,.8,.15)))])
+P['metronome']=lambda m:(m.poly([(-.3,0),(.3,0),(.12,1.2),(-.12,1.2)],.42,wood((.36,.14,.07)),RZ(PI/2)),m.poly([(-.19,.18),(.19,.18),(.08,1.08),(-.08,1.08)],.02,mat((.85,.78,.6),.6),T(.22,0,0)@RZ(PI/2)),m.tube([(.25,0,.2),(.25,.3,1.25)],.016,iron(),6),m.box((.26,.17,.8),(.05,.12,.1),gold(),rot=(-.28,0,0)),m.box((0,0,.04),(.55,.72,.08),wood((.26,.1,.05))))
 # walls: unit blocks; variants
 def wall(kind,v):
     def f(m):
@@ -243,7 +245,7 @@ for k,c in(('moor',(.3,.3,.3)),('desert',(.62,.44,.28)),('fen',(.2,.26,.17)),('a
 IC={}
 def ic(n,fn): IC[n]=fn
 def wp(w,ang=PI/4,fancy=0,dx=-.3): return lambda m:(weapon_mesh(m,w,None,fancy))
-ICW=dict(sword=.42,bigsword=.5,dagger=.24,axe=.42,mace=.3,hammer=.35,wand=.2,scepter=.3,staff=.62,spear=.72,polearm=.72,bow=.42,xbow=.32)
+ICW=dict(sword=.42,bigsword=.5,dagger=.24,axe=.46,mace=.3,hammer=.35,wand=.2,scepter=.3,staff=.62,spear=.72,polearm=.72,bow=.42,xbow=.32)
 def armor(c,k=0,metal=True):
     def f(m):
         a=mat(c,.3,.9,0,9,.25) if metal else mat(c,.7,0,0,14,.35); g=gold()
@@ -313,7 +315,7 @@ ic('guitar_pick',lambda m:m.poly([(-.2,.2),(.2,.2),(.23,.1),(.05,-.22),(-.05,-.2
 if __name__=='__main__':
     reset(24); names=[]; cells=[]
     def mk(fn): m=M(); fn(m); return m.mesh()
-    big=[n for n in P if n.split('_')[0] in('pine','snowpine','house','house2','snowhouse','snowhouse2','adobe','hut','tent','tent2','jungle','palm','oak','oak2','willow','deadtree','deadtree2','gate','sandgate','mossgate','deadgate','icegate','wagon','boat','statue','sandstatue','goldstatue','cave','sandcave','icecave','spire','xtree','xtree2','gbhouse','flag1','flag2','flag3','scoreboard','softbox','frame','ledwall','server','strawgoat','stairsup','curtain','banner','banner2','banner3','column')]
+    big=[n for n in P if n.split('_')[0] in('pine','snowpine','house','house2','snowhouse','snowhouse2','adobe','hut','tent','tent2','jungle','palm','oak','oak2','willow','deadtree','deadtree2','gate','sandgate','mossgate','deadgate','icegate','wagon','boat','statue','sandstatue','goldstatue','cave','sandcave','icecave','spire','maypole','xtree','xtree2','gbhouse','flag1','flag2','flag3','scoreboard','softbox','frame','ledwall','server','strawgoat','stairsup','curtain','banner','banner2','banner3','column')]
     fr={}
     for grp,cw,ch,ax,ay in((big,380,380,190,290),([n for n in P if n not in big],240,300,120,210)):
         for i in range(0,len(grp),24):
@@ -326,7 +328,7 @@ if __name__=='__main__':
     tl=face@RX(.25)@RZ(.35); cs=[]; ns=list(IC)
     for n in ns:
         if n.rstrip('2') in ICW or n in ICW:
-            w=n if n in ICW else 'axe'; k=.46/(ICW[w]+.08); cs.append([(mk(IC[n]),face@Matrix.Scale(k,4)@RY(-1.05)@T(-ICW[w]*(.9 if w not in('staff','spear','polearm','bow','xbow') else .1),0,0)@(RX(.35)),False)])
+            w=n if n in ICW else 'axe'; k=.46/(ICW[w]+.08); cs.append([(mk(IC[n]),face@Matrix.Scale(k,4)@RY(-1.05)@T(-ICW[w]*(.33 if w=='axe' else .9 if w not in('staff','spear','polearm','bow','xbow') else .1),0,0)@(RX(.35)),False)])
         else: cs.append([(mk(IC[n]),tl@Matrix.Scale(1.02,4),False)])
     f=[]
     for i in range(0,len(cs),40): f+=render_cells(cs[i:i+40],96,96,48,48,'/tmp/icons.png',40)

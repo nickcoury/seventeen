@@ -92,9 +92,9 @@ export class Gfx {
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, this.cv.width, this.cv.height); gl.blendFunc(gl.DST_COLOR, gl.SRC_COLOR); gl.useProgram(this.pp.p); gl.bindTexture(gl.TEXTURE_2D, this.lm); gl.bindVertexArray(this.vaoP); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   }
   /** fx cell k at world px, size s, colour, alpha, additive, rotation */
-  spr(k, x, y, s, r, g, b, a = 1, add = 1, rot = 0, sx = 1, sy = 1) { const u = FX[k]; this.push(this.fx, x, y, -s * sx / 2, -s * sy / 2, s * sx, s * sy, u[0], u[1], u[2], u[2], r, g, b, a, add, 0, rot); }
+  spr(k, x, y, s, r, g, b, a = 1, add = 1, rot = 0, sx = 1, sy = 1) { const u = FX[k] || FX.dot; this.push(this.fx, x, y, -s * sx / 2, -s * sy / 2, s * sx, s * sy, u[0], u[1], u[2], u[2], r, g, b, a, add, 0, rot); }
   makeFx() {
-    const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'); const W = '#fff'; x.lineCap = 'round'; x.lineJoin = 'round';
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const x = c.getContext('2d'); const W = '#fff'; x.lineCap = 'round'; x.lineJoin = 'round';
     const at = (k, fn) => { const [u, v, s] = FX[k]; x.save(); x.beginPath(); x.rect(u, v, s, s); x.clip(); x.translate(u + s / 2, v + s / 2); x.scale(s / 64, s / 64); x.fillStyle = x.strokeStyle = W; fn(); x.restore(); };
     const rad = (r, st) => { const g = x.createRadialGradient(0, 0, 0, 0, 0, r); st.forEach(([o, a]) => g.addColorStop(o, `rgba(255,255,255,${a})`)); x.fillStyle = g; x.fillRect(-32, -32, 64, 64); };
     at('glow', () => rad(32, [[0, 1], [.2, .72], [.45, .34], [.7, .11], [1, 0]])); at('dot', () => rad(28, [[0, 1], [.35, .95], [.6, .3], [1, 0]]));
@@ -115,9 +115,15 @@ export class Gfx {
     at('snow', () => { x.lineWidth = 3; for (let i = 0; i < 6; i++) { x.rotate(Math.PI / 3); x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -27); x.moveTo(-7, -21); x.lineTo(0, -14); x.lineTo(7, -21); x.stroke(); } });
     at('hexs', () => { x.lineWidth = 2; x.beginPath(); x.arc(0, 0, 29, 0, 7); x.stroke(); x.beginPath(); x.arc(0, 0, 23, 0, 7); x.stroke(); x.beginPath(); for (let i = 0; i < 11; i++) { const a = i * Math.PI / 5 - Math.PI / 2, r = i % 2 ? 9 : 21; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.stroke(); for (let i = 0; i < 17; i++) { const a = i / 17 * 6.283; x.beginPath(); x.arc(Math.cos(a) * 26, Math.sin(a) * 26, 1.3, 0, 7); x.fill(); } });
     at('blood', () => { for (const [a, b, r] of [[0, 0, 13], [14, 6, 7], [-13, 8, 8], [6, -13, 6], [-10, -10, 5], [24, -4, 3], [-24, 0, 4], [4, 18, 5]]) { x.beginPath(); x.ellipse(a, b, r, r * .8, 0, 0, 7); x.fill(); } });
-    this.fx = this.upload(c, 512, 512);
+    at('tile', () => { x.beginPath(); x.moveTo(0, -31); x.lineTo(31, 0); x.lineTo(0, 31); x.lineTo(-31, 0); x.closePath(); const g = x.createRadialGradient(0, 0, 0, 0, 0, 31); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,.55)'); x.fillStyle = g; x.fill(); });
+    at('heart', () => { x.beginPath(); x.moveTo(0, 26); x.bezierCurveTo(-40, -4, -24, -30, 0, -13); x.bezierCurveTo(24, -30, 40, -4, 0, 26); x.fill(); });
+    at('flake', () => { x.beginPath(); for (let i = 0; i < 6; i++) x.lineTo(Math.cos(i * 1.047) * 24, Math.sin(i * 1.047) * 24); x.fill(); x.fillStyle = 'rgba(255,255,255,.5)'; x.beginPath(); x.arc(0, 0, 30, 0, 7); x.fill(); });
+    at('sonic', () => { x.lineWidth = 4; for (let i = 0; i < 4; i++) { x.globalAlpha = 1 - i * .2; x.beginPath(); x.arc(-26 + i * -2, 0, 48 - i * 13, -.62, .62); x.stroke(); } });
+    this.fx = this.upload(c, 1024, 512);
   }
 }
 const FX = {}; FX.glow = [0, 0, 128]; ['dot', 'spark', 'smoke', 'ring', 'streak', 'shard', 'arrow', 'jav', 'key', 'bone', 'ghost', 'flame', 'note', 'axe', 'star', 'snow', 'hexs', 'blood'].forEach((k, i) => { const j = i + 2; FX[k] = i < 6 ? [128 + (i % 3) * 128, i < 3 ? 0 : 128, 128] : [((i - 6) % 4) * 128, 256 + ((i - 6) >> 2) * 128, 128]; });
 // 512 px only has 16 cells; the last ones go into 64 px cells carved from column 0 row 1
 FX.star = [0, 128, 64]; FX.snow = [64, 128, 64]; FX.hexs = [0, 192, 64]; FX.blood = [64, 192, 64];
+
+['tile', 'heart', 'flake', 'sonic'].forEach((k, i) => FX[k] = [512 + (i % 4) * 128, 0, 128]);
