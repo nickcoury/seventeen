@@ -2,6 +2,8 @@
 
 A glam-pop isometric action RPG for phones, tablets and desktops, in the spirit of the turn-of-the-millennium classics. Runs in the browser with no build step and no server. Saves stay on your device.
 
+![The Last Encore](docs/screenshot.jpg)
+
 **Four heroes** · **5 acts, 44 areas** · **17 quests** · **3 difficulties** · **120 skills** · **288 item bases, 104 uniques, 8 sets** · one secret level
 
 | Act | |
