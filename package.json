@@ -1,0 +1,1 @@
+{"type":"module","private":true,"name":"seventeen","scripts":{"start":"npx http-server -c-1 .","test":"node tests/check.js && node tests/bot.js mag"}}
